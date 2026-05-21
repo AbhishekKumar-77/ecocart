@@ -238,6 +238,107 @@
         });
     }
 
+    // ─── 9. DETAIL PAGE SCROLL-LINKED TRANSFORM ──────────────────────
+    function initDetailScrollAnimation() {
+        const container = document.querySelector('.scroll-detail-container');
+        if (!container) return;
+
+        const img = document.querySelector('.immersive-product-img');
+        const orbit1 = document.querySelector('.eco-orbit-ring');
+        const orbit2 = document.querySelector('.eco-orbit-ring.inner');
+        const glowOrb = document.querySelector('.showcase-glow-orb');
+
+        if (!img) return;
+
+        let ticking = false;
+
+        function updateTransforms() {
+            if (window.innerWidth <= 968) {
+                img.style.transform = '';
+                if (orbit1) {
+                    orbit1.style.animationDuration = '';
+                    orbit1.style.transform = '';
+                    orbit1.style.boxShadow = '';
+                }
+                if (orbit2) {
+                    orbit2.style.transform = '';
+                }
+                ticking = false;
+                return;
+            }
+
+            const containerRect = container.getBoundingClientRect();
+            const containerHeight = container.offsetHeight;
+            const scrollY = window.scrollY;
+
+            // Get absolute vertical offsets
+            const viewHeight = window.innerHeight;
+            const containerTop = container.getBoundingClientRect().top + window.scrollY;
+            const startScroll = containerTop - 100;
+            const endScroll = containerTop + containerHeight - viewHeight;
+            const scrollRange = endScroll - startScroll;
+
+            if (scrollRange <= 0) {
+                ticking = false;
+                return;
+            }
+
+            let progress = (scrollY - startScroll) / scrollRange;
+            progress = Math.max(0, Math.min(1, progress));
+
+            // Scale: 1.15 down to 0.85
+            const scale = 1.15 - (progress * 0.3);
+            const rotateY = progress * 28;
+            const rotateX = progress * 14;
+            const translateZ = progress * -60;
+            const translateY = progress * -40;
+
+            img.style.transform = `perspective(1200px) scale3d(${scale}, ${scale}, ${scale}) rotateY(${rotateY}deg) rotateX(${rotateX}deg) translate3d(0px, ${translateY}px, ${translateZ}px)`;
+
+            if (orbit1) {
+                const speedMult = 1 + (progress * 2.5);
+                orbit1.style.animationDuration = `${15 / speedMult}s`;
+                const tiltX = 65 - (progress * 15);
+                const rotZ = progress * 120;
+                orbit1.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateZ(${rotZ}deg)`;
+                orbit1.style.boxShadow = `0 0 ${25 + (progress * 30)}px rgba(16, 185, 129, ${0.04 + (progress * 0.15)})`;
+                orbit1.style.borderColor = `rgba(16, 185, 129, ${0.25 + (progress * 0.25)})`;
+            }
+
+            if (orbit2) {
+                const tiltX = 65 - (progress * 15);
+                const rotZ = -(progress * 180);
+                orbit2.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateZ(${rotZ}deg)`;
+            }
+
+            if (glowOrb) {
+                const glowOpacity = 0.08 + (progress * 0.12);
+                const glowScale = 1 + (progress * 0.2);
+                glowOrb.style.background = `radial-gradient(circle, rgba(16, 185, 129, ${glowOpacity}) 0%, transparent 70%)`;
+                glowOrb.style.transform = `scale(${glowScale})`;
+            }
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateTransforms);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // Run once on load to establish correct dimensions
+        updateTransforms();
+        
+        window.addEventListener('resize', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateTransforms);
+                ticking = true;
+            }
+        });
+    }
+
     // ─── INITIALIZE ALL ─────────────────────────────────────────────
     document.addEventListener('DOMContentLoaded', () => {
         initTiltCards();
@@ -248,6 +349,7 @@
         initGlowTracking();
         initNavbarEffect();
         initRipple();
+        initDetailScrollAnimation();
     });
 
 })();
