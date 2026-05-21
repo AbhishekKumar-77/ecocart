@@ -3,7 +3,8 @@
 @section('title', 'Join EcoCart - Carbon Friendly E-Commerce')
 
 @section('content')
-<div class="auth-container glass-panel">
+<div class="auth-container glass-panel tilt-card scroll-3d glow-track">
+    <div class="tilt-shine"></div>
     <div class="auth-title">
         Join <span>EcoCart</span>
     </div>

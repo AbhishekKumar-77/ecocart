@@ -3,7 +3,7 @@
 @section('title', $product->name . ' - EcoCart Details')
 
 @section('content')
-<div style="margin-bottom: 2rem;">
+<div style="margin-bottom: 2rem;" class="scroll-3d">
     <a href="{{ route('home') }}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
         <i class="fa-solid fa-arrow-left"></i> Back to Shop Catalog
     </a>
@@ -11,7 +11,8 @@
 
 <div class="details-grid">
     <!-- Image Panel -->
-    <div class="details-image-panel glass-panel">
+    <div class="details-image-panel glass-panel tilt-card glow-track scroll-3d">
+        <div class="tilt-shine"></div>
         @if($product->image_path)
             <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}">
         @else
@@ -20,7 +21,7 @@
     </div>
 
     <!-- Info Panel -->
-    <div class="details-info">
+    <div class="details-info scroll-3d">
         <h1 style="font-family: var(--font-outfit); font-weight: 800;">{{ $product->name }}</h1>
         
         <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; margin-bottom: 1.5rem;">
@@ -42,7 +43,8 @@
         </p>
 
         <!-- Environmental Impact Details Card -->
-        <div class="details-impact-panel glass-panel">
+        <div class="details-impact-panel glass-panel tilt-card glow-track">
+            <div class="tilt-shine"></div>
             <h3 style="font-family: var(--font-outfit); font-size: 1.15rem; margin-bottom: 1rem; color: var(--text-white); display: flex; align-items: center; gap: 0.5rem;">
                 <i class="fa-solid fa-circle-info text-primary"></i> Environmental Impact Analysis
             </h3>
@@ -110,7 +112,7 @@
                         
                         <div style="flex: 1; display: flex; flex-direction: column; gap: 0.25rem;">
                             <span style="font-size: 0.75rem; text-transform: uppercase; visibility: hidden;">ACTION</span>
-                            <button type="submit" class="btn btn-primary" style="height: 46px; width: 100%;">
+                            <button type="submit" class="btn btn-primary btn-3d" style="height: 46px; width: 100%;">
                                 <i class="fa-solid fa-cart-plus"></i> Add Sustainable Product to Cart
                             </button>
                         </div>
@@ -126,7 +128,7 @@
                 </div>
             @endif
         @else
-            <a href="{{ route('login') }}" class="btn btn-primary" style="width: 100%;">
+            <a href="{{ route('login') }}" class="btn btn-primary btn-3d" style="width: 100%;">
                 <i class="fa-solid fa-right-to-bracket"></i> Sign In to Purchase and Earn EXP
             </a>
         @endauth

@@ -3,7 +3,8 @@
 @section('title', 'Login - EcoCart')
 
 @section('content')
-<div class="auth-container glass-panel">
+<div class="auth-container glass-panel tilt-card scroll-3d glow-track">
+    <div class="tilt-shine"></div>
     <div class="auth-title">Welcome Back to <span>EcoCart</span></div>
     
     <form action="{{ route('login') }}" method="POST">

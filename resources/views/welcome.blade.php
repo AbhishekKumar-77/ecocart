@@ -3,22 +3,51 @@
 @section('title', 'EcoCart - Shop Environmentally Friendly Products')
 
 @section('content')
-<section class="hero glass-panel">
+<section class="hero glass-panel scroll-3d">
+    <!-- 3D Floating Elements -->
+    <div class="hero-float-container">
+        <div class="float-element" style="--delay: 0s; --duration: 6s; top: 10%; left: 5%;">🌱</div>
+        <div class="float-element" style="--delay: 1s; --duration: 8s; top: 20%; right: 10%;">🌿</div>
+        <div class="float-element" style="--delay: 2s; --duration: 7s; bottom: 15%; left: 15%;">🍃</div>
+        <div class="float-element" style="--delay: 0.5s; --duration: 9s; top: 30%; right: 20%;">🌳</div>
+        <div class="float-element" style="--delay: 1.5s; --duration: 5s; bottom: 25%; right: 5%;">♻️</div>
+        <div class="float-element" style="--delay: 3s; --duration: 10s; top: 5%; left: 40%;">🌎</div>
+    </div>
+    
     <h1>Shop Sustainable, <span>Save the Planet</span></h1>
     <p>
         Browse eco-friendly products, track their carbon emissions, and earn EXP + discount coupons for choosing low-carbon alternatives. Your choices today shape a greener tomorrow.
     </p>
-    <div style="display: flex; justify-content: center; gap: 1rem;">
-        <a href="#catalog" class="btn btn-primary">Start Green Shopping</a>
+    <div style="display: flex; justify-content: center; gap: 1rem; position: relative; z-index: 2;">
+        <a href="#catalog" class="btn btn-primary btn-3d">Start Green Shopping</a>
         @guest
             <a href="{{ route('seller.register') }}" class="btn btn-secondary">Become a Seller</a>
         @endguest
+    </div>
+    
+    <!-- 3D Stats Bar -->
+    <div class="hero-stats-bar">
+        <div class="hero-stat">
+            <div class="hero-stat-icon">🌿</div>
+            <div class="hero-stat-value counter-animate" data-target="1250">0</div>
+            <div class="hero-stat-label">Carbon Saved (kg)</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-icon">📦</div>
+            <div class="hero-stat-value counter-animate" data-target="340">0</div>
+            <div class="hero-stat-label">Eco Products</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-icon">👥</div>
+            <div class="hero-stat-value counter-animate" data-target="2800">0</div>
+            <div class="hero-stat-label">Green Shoppers</div>
+        </div>
     </div>
 </section>
 
 <div class="catalog-container" id="catalog">
     <!-- Filter Sidebar -->
-    <aside class="filter-sidebar glass-panel">
+    <aside class="filter-sidebar glass-panel scroll-3d">
         <h3>Filters</h3>
         <form action="{{ route('home') }}" method="GET">
             <div class="filter-group">
@@ -55,7 +84,7 @@
 
     <!-- Product Grid -->
     <section>
-        <div class="section-title">
+        <div class="section-title scroll-3d">
             <i class="fa-solid fa-leaf text-primary"></i> Eco Products
         </div>
         
@@ -68,7 +97,8 @@
         @else
             <div class="products-grid">
                 @foreach($products as $product)
-                    <div class="product-card glass-panel">
+                    <div class="product-card glass-panel tilt-card glow-track scroll-3d">
+                        <div class="tilt-shine"></div>
                         <div class="product-image-container">
                             @if($product->image_path)
                                 <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}">

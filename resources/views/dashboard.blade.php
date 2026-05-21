@@ -3,13 +3,14 @@
 @section('title', 'My Eco Dashboard - EcoCart')
 
 @section('content')
-<div class="section-title">
+<div class="section-title scroll-3d">
     <i class="fa-solid fa-gauge-high text-primary"></i> Customer Eco Center
 </div>
 
 <div class="dashboard-grid">
     <!-- Left Column: Gamified Stats Profile -->
-    <div class="glass-panel stats-card">
+    <div class="glass-panel stats-card tilt-card glow-track scroll-3d">
+        <div class="tilt-shine"></div>
         <div class="avatar-shield">
             @if($user->level <= 2)
                 🌱
@@ -43,22 +44,22 @@
         <div class="stat-metric-container">
             <div class="metric-box" style="border-right: 1px solid var(--border-color);">
                 <div class="metric-title">Total EXP Earned</div>
-                <div class="metric-value">{{ $user->exp }}</div>
+                <div class="metric-value counter-animate" data-target="{{ $user->exp }}">0</div>
                 <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">Includes spent points</div>
             </div>
             
             <div class="metric-box">
                 <div class="metric-title">Carbon Saved</div>
-                <div class="metric-value" style="color: var(--accent);">
-                    {{ number_format($user->total_carbon_saved, 2) }} kg
+                <div class="metric-value counter-animate" data-target="{{ round($user->total_carbon_saved) }}" style="color: var(--accent);">
+                    0
                 </div>
-                <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">Saved vs high-carbon baseline</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">kg CO₂e saved</div>
             </div>
         </div>
     </div>
 
     <!-- Right Column: Coupons & Active Rewards -->
-    <div class="glass-panel dashboard-panel">
+    <div class="glass-panel dashboard-panel scroll-3d">
         <h3 style="font-family: var(--font-outfit); font-size: 1.3rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
             <i class="fa-solid fa-ticket text-primary"></i> My Reward Coupons
         </h3>
@@ -75,7 +76,8 @@
             </p>
             <div class="coupons-container">
                 @foreach($coupons as $coupon)
-                    <div class="coupon-card {{ $coupon->is_used ? 'used' : '' }} glass-panel">
+                    <div class="coupon-card {{ $coupon->is_used ? 'used' : '' }} glass-panel tilt-card glow-track">
+                        <div class="tilt-shine"></div>
                         <div>
                             <div class="coupon-value">{{ $coupon->discount_percent }}% OFF</div>
                             <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">
@@ -107,7 +109,7 @@
 
 <!-- Recommended Eco Products -->
 <section style="margin-bottom: 3rem;">
-    <div class="section-title">
+    <div class="section-title scroll-3d">
         <i class="fa-solid fa-star text-primary text-pulse"></i> Recommended Sustainable Choices
     </div>
     
@@ -118,7 +120,8 @@
     @else
         <div class="products-grid">
             @foreach($recommendations as $rec)
-                <div class="product-card glass-panel">
+                <div class="product-card glass-panel tilt-card glow-track scroll-3d">
+                    <div class="tilt-shine"></div>
                     <div class="product-image-container">
                         @if($rec->image_path)
                             <img src="{{ asset($rec->image_path) }}" alt="{{ $rec->name }}">
@@ -154,18 +157,18 @@
 
 <!-- Recent Order History -->
 <section>
-    <div class="section-title">
+    <div class="section-title scroll-3d">
         <i class="fa-solid fa-history text-primary"></i> Recent Order History
     </div>
 
     @if($orders->isEmpty())
-        <div class="glass-panel" style="padding: 3rem; text-align: center; color: var(--text-muted);">
+        <div class="glass-panel scroll-3d" style="padding: 3rem; text-align: center; color: var(--text-muted);">
             <i class="fa-solid fa-box-open" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
             <p>You haven't placed any orders yet.</p>
             <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top: 1rem;">Start Shopping Now</a>
         </div>
     @else
-        <div class="table-container">
+        <div class="table-container scroll-3d">
             <table>
                 <thead>
                     <tr>

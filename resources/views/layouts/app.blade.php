@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
     <header>
         <nav class="navbar">
             <a href="{{ route('home') }}" class="logo" id="main-logo">
@@ -66,8 +65,10 @@
         </nav>
     </header>
 
+    <!-- ADD: Particle Canvas for 3D floating particles -->
+    <canvas id="particle-canvas"></canvas>
+
     <main>
-        <!-- Alerts Container -->
         @if(session('success'))
             <div class="alert alert-success glass-panel">
                 <i class="fa-solid fa-circle-check"></i>
@@ -95,11 +96,9 @@
             </div>
         @endif
 
-        <!-- Main Content -->
         @yield('content')
     </main>
 
-    <!-- Celebrate Level Up Modal -->
     @if(session()->has('level_up'))
         @php $levelUpData = session('level_up') @endphp
         <div class="level-up-modal" id="lvlUpModal">
@@ -122,9 +121,12 @@
         </div>
     @endif
 
-    <footer style="margin-top: auto; padding: 2rem 5%; background: rgba(11, 15, 25, 0.95); border-top: 1px solid var(--border-color); text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+    <footer class="site-footer">
+        <div class="footer-shimmer"></div>
         <p>&copy; {{ date('Y') }} EcoCart — Carbon-Friendly E-Commerce Platform. Built for a greener future. 🌍</p>
     </footer>
 
+    <!-- 3D Effects JavaScript -->
+    <script src="{{ asset('js/3d-effects.js') }}"></script>
 </body>
 </html>
