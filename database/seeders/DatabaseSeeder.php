@@ -15,30 +15,36 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Create Admin
-        User::create([
-            'name' => 'EcoCart Administrator',
-            'email' => 'admin@ecocart.com',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@ecocart.com'],
+            [
+                'name' => 'EcoCart Administrator',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+            ]
+        );
 
         // 2. Create Seller
-        $seller = User::create([
-            'name' => 'GreenLife EcoStore',
-            'email' => 'seller@ecocart.com',
-            'password' => Hash::make('password'),
-            'role' => 'seller',
-        ]);
+        $seller = User::firstOrCreate(
+            ['email' => 'seller@ecocart.com'],
+            [
+                'name' => 'GreenLife EcoStore',
+                'password' => Hash::make('password'),
+                'role' => 'seller',
+            ]
+        );
 
         // 3. Create Customer
-        User::create([
-            'name' => 'Abhishek Kumar',
-            'email' => 'customer@ecocart.com',
-            'password' => Hash::make('password'),
-            'role' => 'customer',
-            'exp' => 75, // starts close to level 2 to easily test level up!
-            'eco_points' => 75,
-        ]);
+        User::firstOrCreate(
+            ['email' => 'customer@ecocart.com'],
+            [
+                'name' => 'Abhishek Kumar',
+                'password' => Hash::make('password'),
+                'role' => 'customer',
+                'exp' => 75, // starts close to level 2 to easily test level up!
+                'eco_points' => 75,
+            ]
+        );
 
         // 4. Create Products
         $products = [
@@ -126,7 +132,10 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($products as $prod) {
-            $seller->products()->create($prod);
+            $seller->products()->firstOrCreate(
+                ['name' => $prod['name']],
+                $prod
+            );
         }
     }
 }

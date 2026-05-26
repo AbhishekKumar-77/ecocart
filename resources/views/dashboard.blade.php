@@ -165,7 +165,7 @@
         <div class="glass-panel scroll-3d" style="padding: 3rem; text-align: center; color: var(--text-muted);">
             <i class="fa-solid fa-box-open" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
             <p>You haven't placed any orders yet.</p>
-            <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top: 1rem;">Start Shopping Now</a>
+            <a href="{{ route('catalog') }}" class="btn btn-primary" style="margin-top: 1rem;">Start Shopping Now</a>
         </div>
     @else
         <div class="table-container scroll-3d">

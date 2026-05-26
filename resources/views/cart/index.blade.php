@@ -14,7 +14,7 @@
         <p style="color: var(--text-gray); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
             Choose environmentally friendly items with low carbon ratings to build your eco experience points and unlock valuable discount coupons!
         </p>
-        <a href="{{ route('home') }}" class="btn btn-primary">
+        <a href="{{ route('catalog') }}" class="btn btn-primary">
             <i class="fa-solid fa-leaf"></i> Browse Eco Catalog
         </a>
     </div>
@@ -117,7 +117,7 @@
                 Proceed to Eco Checkout <i class="fa-solid fa-arrow-right"></i>
             </a>
             
-            <a href="{{ route('home') }}" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem; text-align: center;">
+            <a href="{{ route('catalog') }}" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem; text-align: center;">
                 Continue Shopping
             </a>
         </div>
