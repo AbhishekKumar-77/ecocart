@@ -49,7 +49,7 @@
     <!-- Filter Sidebar -->
     <aside class="filter-sidebar glass-panel scroll-3d">
         <h3>Filters</h3>
-        <form action="{{ route('home') }}" method="GET">
+        <form action="{{ route('catalog') }}" method="GET">
             <div class="filter-group">
                 <label for="search">Search Products</label>
                 <input type="text" name="search" id="search" value="{{ $filters['search'] ?? '' }}" class="form-control" placeholder="Search by name...">
@@ -76,7 +76,7 @@
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
                 <i class="fa-solid fa-filter"></i> Apply Filters
             </button>
-            <a href="{{ route('home') }}" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem; text-align: center;">
+            <a href="{{ route('catalog') }}" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem; text-align: center;">
                 Clear Filters
             </a>
         </form>

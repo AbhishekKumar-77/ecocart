@@ -15,7 +15,7 @@
             </a>
             
             <ul class="nav-links">
-                <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Shop Catalog</a></li>
+                <li><a href="{{ route('catalog') }}" class="{{ request()->routeIs('catalog') ? 'active' : '' }}">Shop Catalog</a></li>
                 @auth
                     @if(auth()->user()->isCustomer())
                         <li><a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a></li>

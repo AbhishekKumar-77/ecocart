@@ -14,5 +14,14 @@ export default defineConfig({
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },
+        // Convenience for local dev:
+        // visiting http://127.0.0.1:5173 will proxy to the Laravel app (typically on :8000),
+        // while Vite's own HMR endpoints (/@vite, /resources, etc.) are still served by Vite.
+        proxy: {
+            '^/(?!@vite|resources|build|node_modules).*': {
+                target: 'http://127.0.0.1:8000',
+                changeOrigin: true,
+            },
+        },
     },
 });

@@ -4,7 +4,7 @@
 
 @section('content')
 <div style="margin-bottom: 2rem;" class="scroll-3d visible">
-    <a href="{{ route('home') }}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+    <a href="{{ route('catalog') }}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
         <i class="fa-solid fa-arrow-left"></i> Back to Shop Catalog
     </a>
 </div>

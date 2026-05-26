@@ -9,8 +9,29 @@ use App\Http\Controllers\SellerDashboardController;
 use App\Http\Controllers\SellerProductController;
 use App\Http\Controllers\AdminDashboardController;
 
+// Landing route
+// - If logged in: send user to their role dashboard
+// - If guest: send to login (register link is on the login page)
+Route::get('/', function () {
+    if (auth()->check()) {
+        $user = auth()->user();
+
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->isSeller()) {
+            return redirect()->route('seller.dashboard');
+        }
+
+        return redirect()->route('dashboard');
+    }
+
+    return redirect()->route('login');
+})->name('home');
+
 // Public routes
-Route::get('/', [ProductController::class, 'index'])->name('home');
+Route::get('/catalog', [ProductController::class, 'index'])->name('catalog');
 Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
 
 // Auth routes (Guests only)

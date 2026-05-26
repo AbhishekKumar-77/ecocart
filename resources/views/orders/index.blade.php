@@ -12,7 +12,7 @@
         <i class="fa-solid fa-box-open" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
         <p style="font-size: 1.1rem; font-weight: 500;">You have not placed any orders yet.</p>
         <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">Start purchasing low carbon products to earn experience points!</p>
-        <a href="{{ route('home') }}" class="btn btn-primary" style="margin-top: 1.5rem;">Browse Eco Store</a>
+        <a href="{{ route('catalog') }}" class="btn btn-primary" style="margin-top: 1.5rem;">Browse Eco Store</a>
     </div>
 @else
     <div class="table-container">
